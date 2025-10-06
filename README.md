@@ -110,3 +110,4 @@ A real-time edge detection application that demonstrates integration between And
 ## License
 
 MIT License
+# Real-Time-Edge-Detection-Viewer
