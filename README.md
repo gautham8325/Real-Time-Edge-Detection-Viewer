@@ -1,28 +1,44 @@
-# Edge Detection Viewer - Android + OpenCV + OpenGL + Web
+# Edge Detection Viewer
 
 A real-time edge detection application that demonstrates integration between Android, OpenCV, OpenGL ES, and a TypeScript web viewer.
 
 ## Features
 
-- Real-time camera feed processing using OpenCV (C++)
-- Edge detection implementation using Canny algorithm
-- OpenGL ES 2.0 rendering for processed frames
-- TypeScript web viewer for frame visualization
+✅ Implemented Features:
+- Real-time camera feed using CameraX API
+- Native C++ edge detection using OpenCV
+- OpenGL ES 2.0 rendering pipeline
 - FPS counter and performance monitoring
 - Toggle between raw and processed feed
+- TypeScript web viewer with stats display
 
 ## Project Structure
 
 ```
 .
-├── app/                    # Android application
+├── app/
 │   └── src/
 │       └── main/
-│           ├── java/      # Kotlin/Java source files
-│           ├── cpp/       # Native C++ code
-│           │   └── gl/    # OpenGL ES implementation
-│           └── res/       # Android resources
-└── web/                   # TypeScript web viewer
+│           ├── java/              # Android/Kotlin source files
+│           │   └── com/flam/edgedetector/
+│           │       └── MainActivity.kt
+│           ├── cpp/               # Native C++ code
+│           │   ├── edge_detector.cpp
+│           │   ├── edge_detector.h
+│           │   ├── native-lib.cpp
+│           │   └── gl/           # OpenGL ES implementation
+│           │       ├── gl_renderer.cpp
+│           │       └── gl_renderer.h
+│           └── res/              # Android resources
+│               └── layout/
+│                   └── activity_main.xml
+└── web/                          # TypeScript web viewer
+    ├── src/
+    │   ├── app.ts
+    │   └── index.html
+    ├── package.json
+    ├── tsconfig.json
+    └── webpack.config.js
 ```
 
 ## Setup Instructions
@@ -35,47 +51,61 @@ A real-time edge detection application that demonstrates integration between And
 4. CMake 3.22.1
 5. Node.js and npm for web development
 
-### Building the Project
+### Android Setup
 
-1. Clone the repository
-2. Open the project in Android Studio
-3. Download OpenCV Android SDK and extract to `app/src/main/cpp/opencv/`
-4. Sync project with Gradle files
-5. Build and run the Android application
+1. Clone this repository
+2. Download OpenCV Android SDK 4.7.0
+3. Extract OpenCV SDK to `app/src/main/cpp/opencv/`
+4. Open project in Android Studio
+5. Sync project with Gradle files
+6. Build and run
 
 ### Web Viewer Setup
 
 1. Navigate to the `web` directory
-2. Run `npm install`
-3. Run `npm run build`
-4. Serve the built files using any static file server
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Start development server:
+   ```bash
+   npm start
+   ```
+4. Build for production:
+   ```bash
+   npm run build
+   ```
 
-## Architecture
+## Architecture Overview
 
-### Android App
+### Frame Processing Flow
 
-- Uses CameraX for camera feed
-- Implements TextureView for preview
-- JNI bridge for native OpenCV processing
-- OpenGL ES renderer for efficient display
+1. Camera Feed:
+   - Uses CameraX for frame capture
+   - Implements TextureView for preview
+   - Provides YUV format frames
 
-### Native Processing (C++)
+2. Native Processing:
+   - JNI bridge transfers frames to C++
+   - OpenCV processes frames using Canny edge detection
+   - Direct texture manipulation for OpenGL
 
-- OpenCV-based edge detection
-- Direct texture manipulation for OpenGL
-- Optimized for real-time processing
+3. Rendering:
+   - OpenGL ES 2.0 renderer
+   - Custom vertex and fragment shaders
+   - Efficient texture updates
 
-### Web Viewer
+4. Web Viewer:
+   - TypeScript-based frame viewer
+   - Canvas-based rendering
+   - Real-time stats display
 
-- TypeScript + HTML5 Canvas
-- Frame statistics display
-- Base64 image rendering
+### Performance Considerations
 
-## Performance
-
-- Target: 15+ FPS on mid-range devices
-- Optimized native code execution
-- Efficient texture handling
+- Optimized native code for real-time processing
+- Efficient texture handling in OpenGL
+- Minimal JNI overhead
+- Target 15+ FPS on mid-range devices
 
 ## License
 
