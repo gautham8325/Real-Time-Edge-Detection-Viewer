@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edge Detection Viewer</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        canvas {
+            width: 100%;
+            border: 2px solid #333;
+            margin-top: 20px;
+        }
+        .stats {
+            background-color: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 10px;
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Edge Detection Viewer</h1>
+        <div id="stats" class="stats">
+            FPS: -- | Resolution: --x--
+        </div>
+        <canvas id="viewer"></canvas>
+    </div>
+    <script src="bundle.js"></script>
+</body>
+</html>
